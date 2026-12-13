@@ -40,6 +40,7 @@ Vendor-Performance-Analysis/
 ├── vendor_sales_summary.csv           # Final cleaned dataset (10,692 rows x 18 columns)
 ├── Vendor Performance Report.pdf      # Written report: problem statement, findings, recommendations
 ├── vendor_performance.pbix            # Interactive Power BI dashboard
+├── dashboard_preview.png              # Screenshot of the Power BI dashboard (used in this README)
 └── README.md
 ```
 
@@ -97,8 +98,8 @@ The result is written back to SQLite as `vendor_sales_summary` and exported to `
 | Rows | 10,692 (vendor–brand pairs) |
 | Vendors | 126 |
 | Brands | 10,663 |
-| Total purchases | ~$321.9M |
-| Total sales | ~$451.6M |
+
+*(This is the full exported table before the profitable/sold-only filter described below — see the Power BI Dashboard section for headline $ totals on the cleaned data.)*
 
 <details>
 <summary>Column reference (18 columns)</summary>
@@ -141,7 +142,7 @@ The result is written back to SQLite as `vendor_sales_summary` and exported to `
 ## 📊 Key Findings
 
 1. **Pricing/promotion candidates** — 198 brands show low sales but above-average margins, suggesting room for promotion or price tuning without hurting profitability.
-2. **Vendor concentration** — the top 10 vendors account for **65.69%** of total purchase dollars; the other 116 vendors share the remaining 34.31%, a meaningful supply-chain concentration risk.
+2. **Vendor concentration** — the top 10 vendors account for **65.7%** of total purchase dollars, led by Diageo North America Inc alone at **16.3%**; the other 116 vendors share the remaining ~34%, a meaningful supply-chain concentration risk.
 3. **Bulk purchasing pays off** — moving from small to large order sizes cuts the average unit price by roughly **72%** (down to ~$10.78/unit), confirming bulk buying as an effective cost lever.
 4. **Capital stuck in unsold stock** — vendors with stock turnover under 1 collectively tie up about **$2.71M** in unsold inventory.
 5. **Margin vs. volume trade-off** — top-quartile vendors by sales average a 31.17% margin (95% CI 30.74–31.61%), while bottom-quartile vendors average 41.55% (95% CI 40.48–42.62%). Lower-volume vendors charge more but sell less.
@@ -157,16 +158,24 @@ The result is written back to SQLite as `vendor_sales_summary` and exported to `
 
 ## 📈 Power BI Dashboard
 
-`vendor_performance.pbix` is a single-page interactive dashboard built on `vendor_sales_summary`, with:
+`vendor_performance.pbix` is a single-page interactive dashboard built on `vendor_sales_summary`:
 
-- KPI cards for total purchases, total sales, gross profit, profit margin, and unsold capital
-- A donut chart of purchase contribution % by vendor
-- Bar charts for top vendors and top brands by sales
-- A funnel of low-performing vendors and a scatter plot of low-performing brands
+![Vendor Performance Dashboard](dashboard_preview.png)
 
-Open it in Power BI Desktop to filter and drill into any of the above.
+**Headline KPIs** (on the cleaned, profitable-and-sold subset of the data):
 
-> 📸 *Consider adding a screenshot here (e.g. `assets/dashboard_preview.png`) once you export one.*
+| Total Sales | Total Purchase | Gross Profit | Profit Margin | Unsold Capital |
+|---|---|---|---|---|
+| $441.41M | $307.34M | $134.07M | 38.7% | $2.71M |
+
+*Profit Margin here is the average of the per-row `ProfitMargin` column, not Gross Profit ÷ Total Sales.*
+
+- **Purchase Contribution %** — donut chart of purchase share by vendor; top 10 = 65.7%, led by Diageo North America Inc at 16.3%
+- **Top Vendors / Top Brands By Sales** — bar charts, topped by Diageo North America Inc (~$68M) and Jack Daniels No. 7 (~$8.0M)
+- **Low Performing Vendors** — funnel ranking the weakest sales-to-purchase ratios (e.g. Circa Wines at 0.756)
+- **Low Performing Brands** — scatter plot of average profit margin vs. total sales, flagging brands in the low-sales corner for review
+
+Open `vendor_performance.pbix` in Power BI Desktop to filter and drill into any of the above. Keep `dashboard_preview.png` in the same folder as `README.md` in your repo so the image above renders correctly on GitHub.
 
 ## 🚀 Getting Started
 
